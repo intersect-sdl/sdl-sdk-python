@@ -3,6 +3,7 @@ from rdflib import Graph, URIRef, Literal
 from rdflib.namespace import RDF, RDFS, DCTERMS, DCAT, SOSA, PROV
 import uuid
 from pathlib import Path
+from typing import Optional, Dict, Union
 
 
 class TransportLayer:
@@ -13,7 +14,9 @@ class TransportLayer:
     It can be subclassed to support alternative transports (e.g., SPARQL endpoints, MQTT brokers).
     """
 
-    def post_json(self, url: str, payload: dict) -> requests.Response:
+    def post_json(
+        self, url: str, payload: Dict[str, Union[str, None]]
+    ) -> requests.Response:
         """
         Sends a JSON payload to the given URL.
 
@@ -45,7 +48,9 @@ class TransportLayer:
 
 
 class SDLRegistryClient:
-    def __init__(self, base_url: str, transport: TransportLayer = None):
+    def __init__(
+        self, base_url: str, transport: Optional[TransportLayer] = None
+    ) -> None:
         """
         Initialize the SDL registry client.
 
@@ -53,12 +58,16 @@ class SDLRegistryClient:
             base_url (str): Base URL of the SDL registration service (e.g., "http://localhost:8000/register").
             transport (TransportLayer, optional): Custom transport handler (e.g., for MQTT, SPARQL).
         """
-        self.base_url = base_url.rstrip("/")
-        self.entity_endpoint = f"{self.base_url}/entity"
-        self.transport = transport or TransportLayer()
+        self.base_url: str = base_url.rstrip("/")
+        self.entity_endpoint: str = f"{self.base_url}/entity"
+        self.transport: TransportLayer = transport or TransportLayer()
 
     def register_entity(
-        self, type: str, label: str, description: str = None, store: str = "default"
+        self,
+        type: str,
+        label: str,
+        description: Optional[str] = None,
+        store: str = "default",
     ) -> str:
         """
         Register a generic RDF entity.
@@ -72,7 +81,7 @@ class SDLRegistryClient:
         Returns:
             str: The URI of the registered entity.
         """
-        payload = {
+        payload: Dict[str, Optional[str]] = {
             "type": type,
             "label": label,
             "description": description,
@@ -80,7 +89,7 @@ class SDLRegistryClient:
         }
         res = self.transport.post_json(self.entity_endpoint, payload)
         res.raise_for_status()
-        return res.headers.get("Location")
+        return res.headers.get("Location", "")
 
     def register_distribution(
         self,
@@ -88,7 +97,7 @@ class SDLRegistryClient:
         label: str,
         media_type: str,
         store: str = "default",
-        was_generated_by: str = None,
+        was_generated_by: Optional[str] = None,
     ) -> str:
         """
         Register a dcat:Distribution for a local file and return its URI.
@@ -103,12 +112,12 @@ class SDLRegistryClient:
         Returns:
             str: The URI of the registered distribution.
         """
-        file_name = Path(file_path).name
-        dist_id = str(uuid.uuid4())
-        dist_uri = f"https://example.org/distributions/{dist_id}"
+        file_name: str = Path(file_path).name
+        dist_id: str = str(uuid.uuid4())
+        dist_uri: str = f"https://example.org/distributions/{dist_id}"
 
-        g = Graph()
-        dist_ref = URIRef(dist_uri)
+        g: Graph = Graph()
+        dist_ref: URIRef = URIRef(dist_uri)
         g.add((dist_ref, RDF.type, DCAT.Distribution))
         g.add((dist_ref, DCTERMS.title, Literal(label)))
         g.add((dist_ref, DCAT.mediaType, Literal(media_type)))
@@ -126,10 +135,10 @@ class SDLRegistryClient:
         if was_generated_by:
             g.add((dist_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))
 
-        turtle = g.serialize(format="turtle")
+        turtle: str = g.serialize(format="turtle")
         res = self.transport.post_rdf(self.entity_endpoint, data=turtle)
         res.raise_for_status()
-        return res.headers.get("Location")
+        return res.headers.get("Location", "")
 
     def register_observation(
         self,
@@ -137,7 +146,7 @@ class SDLRegistryClient:
         observed_property: str,
         distribution_uri: str,
         store: str = "default",
-        was_generated_by: str = None,
+        was_generated_by: Optional[str] = None,
     ) -> str:
         """
         Register a sosa:Observation linked to a feature of interest and a data distribution.
@@ -152,11 +161,11 @@ class SDLRegistryClient:
         Returns:
             str: The URI of the registered observation.
         """
-        obs_id = str(uuid.uuid4())
-        obs_uri = f"https://example.org/observations/{obs_id}"
+        obs_id: str = str(uuid.uuid4())
+        obs_uri: str = f"https://example.org/observations/{obs_id}"
 
-        g = Graph()
-        obs_ref = URIRef(obs_uri)
+        g: Graph = Graph()
+        obs_ref: URIRef = URIRef(obs_uri)
         g.add((obs_ref, RDF.type, SOSA.Observation))
         g.add((obs_ref, SOSA.hasFeatureOfInterest, URIRef(feature_of_interest_uri)))
         g.add((obs_ref, SOSA.observedProperty, URIRef(observed_property)))
@@ -166,7 +175,7 @@ class SDLRegistryClient:
         if was_generated_by:
             g.add((obs_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))
 
-        turtle = g.serialize(format="turtle")
+        turtle: str = g.serialize(format="turtle")
         res = self.transport.post_rdf(self.entity_endpoint, data=turtle)
         res.raise_for_status()
-        return res.headers.get("Location")
+        return res.headers.get("Location", "")
