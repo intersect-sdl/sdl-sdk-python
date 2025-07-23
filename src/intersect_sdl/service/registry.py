@@ -1,3 +1,5 @@
+from email.policy import default
+from re import S
 import requests
 from rdflib import Graph, URIRef, Literal
 from rdflib.namespace import RDF, RDFS, DCTERMS, DCAT, SOSA, PROV
@@ -48,19 +50,41 @@ class TransportLayer:
 
 
 class SDLRegistryClient:
+
     def __init__(
-        self, base_url: str, transport: Optional[TransportLayer] = None
+        self,
+        base_url: str,
+        namespace_base: str = "https://acl-sdl.ornl.gov",
+        data_base: str = "https://acl-sdl.ornl.gov/minio",
+        transport: Optional[TransportLayer] = None,
     ) -> None:
         """
         Initialize the SDL registry client.
 
         Args:
-            base_url (str): Base URL of the SDL registration service (e.g., "http://localhost:8000/register").
-            transport (TransportLayer, optional): Custom transport handler (e.g., for MQTT, SPARQL).
+            base_url (str): Base URL of the SDL registration service.
+            namespace_base (str): Base URI for generating entity URIs.
+            data_base (str): Base URI for referencing data download URLs.
+            transport (TransportLayer, optional): Custom transport handler.
         """
         self.base_url: str = base_url.rstrip("/")
         self.entity_endpoint: str = f"{self.base_url}/entity"
+        self.namespace_base: str = namespace_base.rstrip("/")
+        self.data_base: str = data_base.rstrip("/")
         self.transport: TransportLayer = transport or TransportLayer()
+
+    def _generate_uri(self, store: str, category: str) -> str:
+        """
+        Generate a URI for an entity based on store and category.
+
+        Args:
+            store (str): Logical store/container name.
+            category (str): Category of the resource (e.g., "distributions", "observations").
+
+        Returns:
+            str: A fully qualified URI.
+        """
+        return f"{self.namespace_base}/{store}/{category}/{uuid.uuid4()}"
 
     def register_entity(
         self,
@@ -113,24 +137,23 @@ class SDLRegistryClient:
             str: The URI of the registered distribution.
         """
         file_name: str = Path(file_path).name
-        dist_id: str = str(uuid.uuid4())
-        dist_uri: str = f"https://example.org/distributions/{dist_id}"
+        if store == "default":
+            dist_uri: str = self._generate_uri(store, "distributions")
+        else:
+            # @todo need to check the store
+            obs_id: str = str(uuid.uuid4())
+            dist_uri = f"{store}/{obs_id}"
 
         g: Graph = Graph()
         dist_ref: URIRef = URIRef(dist_uri)
         g.add((dist_ref, RDF.type, DCAT.Distribution))
         g.add((dist_ref, DCTERMS.title, Literal(label)))
         g.add((dist_ref, DCAT.mediaType, Literal(media_type)))
-        g.add(
-            (
-                dist_ref,
-                DCAT.downloadURL,
-                URIRef(f"https://data.example.org/files/{file_name}"),
-            )
-        )
-        g.add(
-            (dist_ref, DCTERMS.isPartOf, URIRef(f"https://example.org/store/{store}"))
-        )
+        g.add((dist_ref, DCAT.downloadURL, URIRef(f"{self.data_base}/{file_name}")))
+        # @todo, this needs some more thought
+        # g.add(
+        #     (dist_ref, DCTERMS.isPartOf, URIRef(f"{self.namespace_base}/store/{store}"))
+        # )
 
         if was_generated_by:
             g.add((dist_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))
@@ -161,8 +184,12 @@ class SDLRegistryClient:
         Returns:
             str: The URI of the registered observation.
         """
-        obs_id: str = str(uuid.uuid4())
-        obs_uri: str = f"https://example.org/observations/{obs_id}"
+        if store == "default":
+            obs_uri: str = self._generate_uri(store, "observations")
+        else:
+            # @todo need to check the store
+            obs_id: str = str(uuid.uuid4())
+            obs_uri = f"{store}/{obs_id}"
 
         g: Graph = Graph()
         obs_ref: URIRef = URIRef(obs_uri)
@@ -170,7 +197,10 @@ class SDLRegistryClient:
         g.add((obs_ref, SOSA.hasFeatureOfInterest, URIRef(feature_of_interest_uri)))
         g.add((obs_ref, SOSA.observedProperty, URIRef(observed_property)))
         g.add((obs_ref, DCAT.distribution, URIRef(distribution_uri)))
-        g.add((obs_ref, DCTERMS.isPartOf, URIRef(f"https://example.org/store/{store}")))
+        # @todo, this needs some more thought
+        # g.add(
+        #     (obs_ref, DCTERMS.isPartOf, URIRef(f"{self.namespace_base}/store/{store}"))
+        # )
 
         if was_generated_by:
             g.add((obs_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))

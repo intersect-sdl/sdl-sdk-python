@@ -12,9 +12,11 @@ dependencies = [
     "fastapi>=0.115.6",
     "intersect-sdk>=0.8.0",
     "loguru>=0.7.3",
+    "pydantic-settings>=2.9.1",
     "pydantic>=2.10.3",
     "rdflib>=7.1.1",
     "rfc3987>=1.3.8",
+    "requests>=2.32.4",
 ]
 
 [project.optional-dependencies]
@@ -25,6 +27,9 @@ amqp = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+    packages = ["src/intersect_sdl"]
 
 [dependency-groups]
 dev = [
