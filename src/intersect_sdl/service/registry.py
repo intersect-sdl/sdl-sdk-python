@@ -1,0 +1,148 @@
+import requests
+from rdflib import Graph, URIRef, Literal
+from rdflib.namespace import RDF, RDFS, DCTERMS, DCAT, SOSA, PROV
+import uuid
+from pathlib import Path
+
+
+class TransportLayer:
+    """
+    Abstracts HTTP-based communication with the SDL registry service.
+
+    This base implementation uses the `requests` library to perform POST operations.
+    It can be subclassed to support alternative transports (e.g., SPARQL endpoints, MQTT brokers).
+    """
+
+    def post_json(self, url: str, payload: dict) -> requests.Response:
+        """
+        Sends a JSON payload to the given URL.
+
+        Args:
+            url (str): The endpoint to send the request to.
+            payload (dict): The JSON-compatible dictionary to send.
+
+        Returns:
+            requests.Response: The response object.
+        """
+        return requests.post(url, json=payload)
+
+    def post_rdf(self, url: str, data: str, content_type: str = "text/turtle") -> requests.Response:
+        """
+        Sends RDF data (Turtle by default) to the given URL.
+
+        Args:
+            url (str): The endpoint to send the request to.
+            data (str): The serialized RDF content.
+            content_type (str): The MIME type of the RDF content (default is "text/turtle").
+
+        Returns:
+            requests.Response: The response object.
+        """
+        headers = {"content-type": content_type}
+        return requests.post(url, data=data, headers=headers)(self, url: str, data: str, content_type: str = "text/turtle") -> requests.Response:
+        headers = {"content-type": content_type}
+        return requests.post(url, data=data, headers=headers)
+
+
+class SDLRegistryClient:
+    def __init__(self, base_url: str, transport: TransportLayer = None):
+        """
+        Initialize the SDL registry client.
+
+        Args:
+            base_url (str): Base URL of the SDL registration service (e.g., "http://localhost:8000/register").
+            transport (TransportLayer, optional): Custom transport handler (e.g., for MQTT, SPARQL).
+        """
+        self.base_url = base_url.rstrip("/")
+        self.entity_endpoint = f"{self.base_url}/entity"
+        self.transport = transport or TransportLayer()
+
+    def register_entity(self, type: str, label: str, description: str = None, store: str = "default") -> str:
+        """
+        Register a generic RDF entity.
+
+        Args:
+            type (str): URI of the rdf:type (e.g., "sosa:Sensor")
+            label (str): Human-readable label for the entity.
+            description (str, optional): Description of the entity.
+            store (str): Logical store or named graph identifier.
+
+        Returns:
+            str: The URI of the registered entity.
+        """
+        payload = {
+            "type": type,
+            "label": label,
+            "description": description,
+            "store": store
+        }
+        res = self.transport.post_json(self.entity_endpoint, payload)
+        res.raise_for_status()
+        return res.headers.get("Location")
+
+    def register_distribution(self, file_path: str, label: str, media_type: str, store: str = "default", was_generated_by: str = None) -> str:
+        """
+        Register a dcat:Distribution for a local file and return its URI.
+
+        Args:
+            file_path (str): Path to the local file.
+            label (str): Label to describe the distribution.
+            media_type (str): IANA media type (e.g., "application/json").
+            store (str): Logical store/container.
+            was_generated_by (str, optional): URI of the prov:Activity that generated this distribution.
+
+        Returns:
+            str: The URI of the registered distribution.
+        """
+        file_name = Path(file_path).name
+        dist_id = str(uuid.uuid4())
+        dist_uri = f"https://example.org/distributions/{dist_id}"
+
+        g = Graph()
+        dist_ref = URIRef(dist_uri)
+        g.add((dist_ref, RDF.type, DCAT.Distribution))
+        g.add((dist_ref, DCTERMS.title, Literal(label)))
+        g.add((dist_ref, DCAT.mediaType, Literal(media_type)))
+        g.add((dist_ref, DCAT.downloadURL, URIRef(f"https://data.example.org/files/{file_name}")))
+        g.add((dist_ref, DCTERMS.isPartOf, URIRef(f"https://example.org/store/{store}")))
+
+        if was_generated_by:
+            g.add((dist_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))
+
+        turtle = g.serialize(format="turtle")
+        res = self.transport.post_rdf(self.entity_endpoint, data=turtle)
+        res.raise_for_status()
+        return res.headers.get("Location")
+
+    def register_observation(self, feature_of_interest_uri: str, observed_property: str, distribution_uri: str, store: str = "default", was_generated_by: str = None) -> str:
+        """
+        Register a sosa:Observation linked to a feature of interest and a data distribution.
+
+        Args:
+            feature_of_interest_uri (str): URI of the observed system, platform, or sample.
+            observed_property (str): URI of the observable property (e.g., QUDT quantity kind).
+            distribution_uri (str): URI of the related dcat:Distribution.
+            store (str): Logical store or named graph.
+            was_generated_by (str, optional): URI of the prov:Activity associated with the observation.
+
+        Returns:
+            str: The URI of the registered observation.
+        """
+        obs_id = str(uuid.uuid4())
+        obs_uri = f"https://example.org/observations/{obs_id}"
+
+        g = Graph()
+        obs_ref = URIRef(obs_uri)
+        g.add((obs_ref, RDF.type, SOSA.Observation))
+        g.add((obs_ref, SOSA.hasFeatureOfInterest, URIRef(feature_of_interest_uri)))
+        g.add((obs_ref, SOSA.observedProperty, URIRef(observed_property)))
+        g.add((obs_ref, DCAT.distribution, URIRef(distribution_uri)))
+        g.add((obs_ref, DCTERMS.isPartOf, URIRef(f"https://example.org/store/{store}")))
+
+        if was_generated_by:
+            g.add((obs_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))
+
+        turtle = g.serialize(format="turtle")
+        res = self.transport.post_rdf(self.entity_endpoint, data=turtle)
+        res.raise_for_status()
+        return res.headers.get("Location")
