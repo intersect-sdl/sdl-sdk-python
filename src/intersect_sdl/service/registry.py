@@ -209,3 +209,47 @@ class SDLRegistryClient:
         res = self.transport.post_rdf(self.entity_endpoint, data=turtle)
         res.raise_for_status()
         return res.headers.get("Location", "")
+
+    def register_sample(
+        self,
+        label: str,
+        description: Optional[str] = None,
+        store: str = "default",
+        was_generated_by: Optional[str] = None,
+    ) -> str:
+        """
+        Register a sample (prov:Entity) created during a synthesis or other activity.
+
+        Args:
+            label (str): Human-readable label for the sample.
+            description (str, optional): Description of the sample.
+            store (str): Logical store or container.
+            was_generated_by (str, optional): URI of the activity that generated the sample.
+
+        Returns:
+            str: The URI of the registered sample.
+        """
+        sample_uri: str = self._generate_uri(store, "samples")
+
+        g: Graph = Graph()
+        sample_ref: URIRef = URIRef(sample_uri)
+        g.add((sample_ref, RDF.type, PROV.Entity))
+        g.add((sample_ref, RDF.type, SOSA.Sample))
+        g.add((sample_ref, RDFS.label, Literal(label)))
+        g.add(
+            (
+                sample_ref,
+                DCTERMS.isPartOf,
+                URIRef(f"{self.namespace_base}/store/{store}"),
+            )
+        )
+
+        if description:
+            g.add((sample_ref, DCTERMS.description, Literal(description)))
+        if was_generated_by:
+            g.add((sample_ref, PROV.wasGeneratedBy, URIRef(was_generated_by)))
+
+        turtle: str = g.serialize(format="turtle")
+        res = self.transport.post_rdf(self.entity_endpoint, data=turtle)
+        res.raise_for_status()
+        return res.headers.get("Location", "")
