@@ -61,6 +61,19 @@ class StoreManager:
         table_store: Optional[TableStore] = None,
         document_store: Optional[DocumentStore] = None,
     ):
+        """Create a new ``StoreManager`` instance.
+
+        Parameters
+        ----------
+        rdf_store : Optional[GraphStore]
+            Store implementation used for RDF operations.
+        object_store : Optional[ObjectStore]
+            Store implementation used for file/binary objects.
+        table_store : Optional[TableStore]
+            Store implementation used for relational tables.
+        document_store : Optional[DocumentStore]
+            Store implementation used for document oriented data.
+        """
         self.rdf_store = rdf_store
         self.object_store = object_store
         self.table_store = table_store
