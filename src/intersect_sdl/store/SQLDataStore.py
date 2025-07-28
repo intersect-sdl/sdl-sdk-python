@@ -20,6 +20,13 @@ class SQLDataStore(TableStore):
     """
 
     def __init__(self, database_url: str):
+        """Create a new ``SQLDataStore``.
+
+        Parameters
+        ----------
+        database_url : str
+            SQLAlchemy compatible database URL.
+        """
         self.engine = create_engine(database_url)
         self.metadata = MetaData(bind=self.engine)
         self.Session = sessionmaker(bind=self.engine)

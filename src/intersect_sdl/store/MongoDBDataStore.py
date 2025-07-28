@@ -12,6 +12,15 @@ class MongoDBDataStore(DocumentStore):
     """
 
     def __init__(self, uri: str, database: str):
+        """Create a new ``MongoDBDataStore`` instance.
+
+        Parameters
+        ----------
+        uri : str
+            MongoDB connection URI.
+        database : str
+            The name of the database to use.
+        """
         self.client = MongoClient(uri)
         self.db = self.client[database]
 

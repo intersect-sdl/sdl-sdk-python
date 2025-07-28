@@ -16,6 +16,19 @@ class MinIOStore(ObjectStore):
     def __init__(
         self, endpoint: str, access_key: str, secret_key: str, secure: bool = True
     ):
+        """Create a new ``MinIOStore``.
+
+        Parameters
+        ----------
+        endpoint : str
+            Address of the MinIO server.
+        access_key : str
+            Access key credential.
+        secret_key : str
+            Secret key credential.
+        secure : bool, optional
+            Use HTTPS to connect to the server, by default ``True``.
+        """
         self.client = Minio(
             endpoint, access_key=access_key, secret_key=secret_key, secure=secure
         )

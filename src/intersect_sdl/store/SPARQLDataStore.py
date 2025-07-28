@@ -33,6 +33,7 @@ class SPARQLDataStore(Queryable, Updatable, GraphStore):
     def __init__(
         self, query_endpoint: str, update_endpoint: Optional[str] = None
     ) -> None:
+        """Initialize the datastore with SPARQL endpoints."""
         self.query_store: SPARQLStore = SPARQLStore(endpoint=query_endpoint)
         self.update_store: SPARQLUpdateStore = SPARQLUpdateStore(
             query_endpoint=query_endpoint,
