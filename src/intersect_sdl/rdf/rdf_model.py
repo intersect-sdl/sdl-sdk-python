@@ -19,7 +19,7 @@ from pydantic import (
     field_validator,
     model_validator,
 )
-from pydantic.fields import FieldInfo
+from pydantic.fields import FieldInfo, PydanticUndefined
 from rdflib import XSD, BNode, Graph, Literal, URIRef
 from rdflib.namespace import RDF, DefinedNamespaceMeta
 
