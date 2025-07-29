@@ -102,9 +102,10 @@ class LiteralField(BaseModel):
     as per http://www.w3.org/TR/rdf-concepts/#section-Graph-Literal
     """
 
-    datatype: Union[AnyUrl, str] = Field(
+    datatype: Union[AnyUrl, str] | None = Field(
         description="datatype,"
         "see https://www.w3.org/TR/xmlschema-2/#built-in-datatypes",
+        default=None,
     )
     language: str = Field(
         description="RFC 3066 language tag, see https://datatracker.ietf.org/doc/html/rfc3066.html,"

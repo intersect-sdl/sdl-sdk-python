@@ -26,13 +26,14 @@ class DCATCatalog(DCATDataset):
         }
     )
 
-    catalog_record: AnyHttpUrl = Field(
+    catalog_record: AnyHttpUrl | None = Field(
         description="A record describing the registration of a single resource (e.g., a dataset, a data service) that "
         "is part of the catalog.",
         json_schema_extra=dict(
             rdf_term=DCAT.record,
             rdf_type="uri",
         ),
+        default=None,
     )
     dataset: List[Union[AnyHttpUrl, DCATDataset]] | None = Field(
         default=None,

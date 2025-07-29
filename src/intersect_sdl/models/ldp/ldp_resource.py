@@ -26,21 +26,23 @@ class Resource(RDFModel, metaclass=ABCMeta):
         },
     )
 
-    member: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    member: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "LDP servers should use this predicate as the membership predicate if there is no obvious predicate from an application vocabulary to use.",
             "rdf_term": DCTERMS.conformsTo,
             "rdf_type": RDFS.Resource,
         },
+        default=None,
     )
-    constrainedBy: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    constrainedBy: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Links a resource with constraints that the server requires requests like creation and update to conform to.",
             "rdf_term": DCTERMS.conformsTo,
             "rdf_type": "uri",
         },
+        default=None,
     )
 
 
@@ -68,23 +70,25 @@ class Container(RDFSource):
         },
     )
 
-    hasMemberRelation: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    hasMemberRelation: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Indicates which predicate is used in membership triples, and that the membership triple pattern is < membership-constant-URI , object-of-hasMemberRelation, member-URI >.",
             "rdf_term": LDP.hasMemberRelation,
             "rdf_type": RDF.Property,
         },
+        default=None,
     )
-    isMemberOfRelation: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    isMemberOfRelation: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Indicates which predicate is used in membership triples, and that the membership triple pattern is < member-URI , object-of-isMemberOfRelation, membership-constant-URI >.",
             "rdf_term": LDP.isMemberOfRelation,
             "rdf_type": RDF.Property,
-        }
+        },
+        default=None,
     )
-    membershipResource: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    membershipResource: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": """Indicates the membership-constant-URI in a membership triple.
@@ -94,22 +98,25 @@ class Container(RDFSource):
             "rdf_term": LDP.membershipResource,
             "rdf_type": RDFS.Resource,
         },
+        default=None,
     )
-    insertedContentRelation: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    insertedContentRelation: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Indicates which triple in a creation request should be used as the member-URI value in the membership triple added when the creation request is successful.",
             "rdf_term": LDP.insertedContentRelation,
             "rdf_type": RDF.Property,
         },
+        default=None,
     )
-    contains: AnyHttpUrl | List[AnyHttpUrl] = Field(
+    contains: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Links a container with resources created through the container.",
             "rdf_term": LDP.contains,
             "rdf_type": RDFS.Resource,
         },
+        default=None,
     )
 
 
