@@ -16,11 +16,11 @@ class Agent(RDFModel):
 
     name: list[str | LiteralField] = Field(
         description="A name of the agent",
-        json_schema_extra=dict(rdf_termrdf_term=FOAF.name, rdf_type="rdfs_literal"),
+        json_schema_extra={"rdf_termrdf_term": FOAF.name, "rdf_type": "rdfs_literal"},
     )
     identifier: str | LiteralField = Field(
         description="A unique identifier of the agent.",
-        json_schema_extra=dict(
-            rdf_termrdf_term=DCTERMS.identifier, rdf_type="rdfs_literal"
-        ),
+        json_schema_extra={
+            "rdf_termrdf_term": DCTERMS.identifier, "rdf_type": "rdfs_literal"
+        },
     )

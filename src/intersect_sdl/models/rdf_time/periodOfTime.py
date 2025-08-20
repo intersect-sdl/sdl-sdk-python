@@ -26,22 +26,22 @@ class PeriodOfTime(RDFModel):
     start_date: LiteralField = Field(
         default=None,
         description="The start of the period",
-        json_schema_extra=dict(rdf_term=DCAT.startDate, rdf_type="rdfs_literal"),
+        json_schema_extra={"rdf_term": DCAT.startDate, "rdf_type": "rdfs_literal"},
     )
     end_date: LiteralField = Field(
         default=None,
         description="The end of the period",
-        json_schema_extra=dict(rdf_term=DCAT.endDate, rdf_type="rdfs_literal"),
+        json_schema_extra={"rdf_term": DCAT.endDate, "rdf_type": "rdfs_literal"},
     )
     beginning: TimeInstance = Field(
         default=None,
         description="Beginning of a period or interval",
-        json_schema_extra=dict(rdf_term=TIME.hasBeginning, rdf_type=TIME.Instant),
+        json_schema_extra={"rdf_term": TIME.hasBeginning, "rdf_type": TIME.Instant},
     )
     end: TimeInstance = Field(
         default=None,
         description="End of a period or interval",
-        json_schema_extra=dict(rdf_term=TIME.hasEnd, rdf_type=TIME.Instant),
+        json_schema_extra={"rdf_term": TIME.hasEnd, "rdf_type": TIME.Instant},
     )
 
     @field_validator("start_date", "end_date", mode="before")

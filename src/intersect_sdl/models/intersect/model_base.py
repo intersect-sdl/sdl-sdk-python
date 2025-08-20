@@ -9,10 +9,10 @@ def fill_default_from_schema(json_dict: dict[str, Any], schema: dict[str, Any]):
     we will still return the object with the invalid value and throw an error later.)
     """
     for key in schema["properties"]:
-        if "properties" in schema["properties"][key].keys():
+        if "properties" in schema["properties"][key]:
             if key not in json_dict:
                 json_dict[key] = fill_default_from_schema(
-                    dict(), schema["properties"][key]
+                    {}, schema["properties"][key]
                 )
             else:
                 json_dict[key] = fill_default_from_schema(
@@ -20,6 +20,6 @@ def fill_default_from_schema(json_dict: dict[str, Any], schema: dict[str, Any]):
                 )
             if len(json_dict[key]) == 0:  # No default found inside
                 del json_dict[key]
-        elif key not in json_dict and "default" in schema["properties"][key].keys():
+        elif key not in json_dict and "default" in schema["properties"][key]:
             json_dict[key] = schema["properties"][key]["default"]
     return json_dict

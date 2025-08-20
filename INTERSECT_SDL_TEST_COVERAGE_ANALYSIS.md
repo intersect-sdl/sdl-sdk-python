@@ -17,7 +17,7 @@ This document analyzes the test coverage of the INTERSECT SDL library. The curre
 
 ### Coverage Gaps
 - Authentication module: **0% coverage**
-- Configuration module: **0% coverage** 
+- Configuration module: **0% coverage**
 - Service lifecycle: **0% coverage**
 - Error handling paths: **<20% coverage**
 - LDP middleware: **Minimal coverage**
@@ -113,7 +113,7 @@ def test_store_manager_flags():
 def test_direct_container_dcat():
     title=LiteralField(value="A test Catalog", language="en")
     description=LiteralField(value="A catalog created for testing purposes", language="en")
-    
+
     catalog = DCATCatalog(title=[title], description=[description])
     g: Graph = catalog.to_graph(subject=URIRef(value="", base=""))
     dc = DirectContainer()
@@ -180,7 +180,7 @@ def testLiteral():
 def test_create_catalog():
     title=LiteralField(value="A test Catalog", language="en")
     description=LiteralField(value="A catalog created for testing purposes", language="en")
-    
+
     catalog = DCATCatalog(title=[title], description=[description])
     g: Graph = catalog.to_graph(subject=URIRef(value="", base=""))
     print(g.serialize(format="turtle"))
@@ -408,7 +408,7 @@ def test_direct_container_dcat():
    ```python
    # Instead of
    print(g.serialize(format="turtle"))
-   
+
    # Use
    turtle_output = g.serialize(format="turtle")
    assert "dcat:Catalog" in turtle_output
@@ -419,10 +419,10 @@ def test_direct_container_dcat():
    ```python
    def test_valid_jwt_token():
        # Test valid token validation
-   
+
    def test_expired_jwt_token():
        # Test expired token handling
-   
+
    def test_invalid_jwt_signature():
        # Test invalid signature rejection
    ```
@@ -431,10 +431,10 @@ def test_direct_container_dcat():
    ```python
    def test_yaml_config_loading():
        # Test YAML configuration loading
-   
+
    def test_env_override():
        # Test environment variable overrides
-   
+
    def test_invalid_config():
        # Test invalid configuration handling
    ```

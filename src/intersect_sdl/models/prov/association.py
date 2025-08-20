@@ -24,18 +24,18 @@ class Association(RDFModel):
         default=None,
         description="A plan is an entity that represents a set of actions or steps intended by one or more agents to "
         "achieve some goals.",
-        json_schema_extra=dict(rdf_term=PROV.hadPlan, rdf_type="uri"),
+        json_schema_extra={"rdf_term": PROV.hadPlan, "rdf_type": "uri"},
     )
     hadRole: AnyHttpUrl = Field(
         default=None,
         description="A role is the function of an entity or agent with respect to an activity, in the context of "
         "a usage, generation, invalidation, association, start, and end.",
-        json_schema_extra=dict(rdf_term=PROV.hadRole, rdf_type="uri"),
+        json_schema_extra={"rdf_term": PROV.hadRole, "rdf_type": "uri"},
     )
     agent: AnyHttpUrl = Field(
         default=None,
         description="The prov:agent property references an prov:Agent which influenced a resource. "
         "This property applies to an prov:AgentInfluence, which is given by a subproperty of "
         "prov:qualifiedInfluence from the influenced prov:Entity, prov:Activity or prov:Agent.",
-        json_schema_extra=dict(rdf_term=PROV.Agent, rdf_type="uri"),
+        json_schema_extra={"rdf_term": PROV.Agent, "rdf_type": "uri"},
     )

@@ -24,18 +24,18 @@ class TimePosition(RDFModel):
         default=None,
         description="The (nominal) value indicating temporal position in an ordinal reference "
         "system",
-        json_schema_extra=dict(rdf_term=TIME.nominalPosition, rdf_type="xsd:string"),
+        json_schema_extra={"rdf_term": TIME.nominalPosition, "rdf_type": "xsd:string"},
     )
     numericPosition: float = Field(
         default=None,
         description="The (numeric) value indicating position within a temporal coordinate "
         "system",
-        json_schema_extra=dict(rdf_term=TIME.numericPosition, rdf_type="xsd:decimal"),
+        json_schema_extra={"rdf_term": TIME.numericPosition, "rdf_type": "xsd:decimal"},
     )
     hasTRS: AnyHttpUrl = Field(
         description="The temporal reference system used by a temporal position or extent "
         "description",
-        json_schema_extra=dict(rdf_term=TIME.hasTRS, rdf_type="uri"),
+        json_schema_extra={"rdf_term": TIME.hasTRS, "rdf_type": "uri"},
     )
 
     @model_validator(mode="before")

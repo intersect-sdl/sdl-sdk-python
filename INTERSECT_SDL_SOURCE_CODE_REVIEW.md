@@ -88,7 +88,7 @@ oauth_2_scheme = OAuth2AuthorizationCodeBearer(
 
 **Issues Identified:**
 ```python
-# broker_client.py - All methods use ellipsis (...) 
+# broker_client.py - All methods use ellipsis (...)
 def connect(self) -> None:
     """Connect to the defined broker. Credentials should be cached in the constructor."""
     ...
@@ -203,9 +203,9 @@ async def lifespan(app: FastAPI):  # Should be lifespan(self, app: FastAPI)
     # put setup code here
     loop = asyncio.get_running_loop()
     await app.broker_client.connect(loop)  # app.broker_client may not exist
-    
+
     yield
-    
+
     # put shutdown code here
     await app.broker_client.disconnect()
 ```

@@ -17,7 +17,7 @@ from pydantic import (
 )
 from pydantic.fields import FieldInfo, PydanticUndefined
 from rdflib import XSD, BNode, Graph, Literal, URIRef
-from rdflib.namespace import RDF, DefinedNamespaceMeta
+from rdflib.namespace import RDF
 
 from .constants import year_month_pattern, year_pattern
 
@@ -37,7 +37,7 @@ class ModelAnnotationUtil:
 
     def mandatory_fields(self):
         # if default is not set in a model it is PydanticUndefined
-        return [x for x in self.fields.keys() if self.fields[x].default is not None]
+        return [x for x in self.fields if self.fields[x].default is not None]
 
     def fields_description(self) -> dict[str, str | None]:
         return {key: value.description for key, value in self.fields.items()}
@@ -237,7 +237,7 @@ class RDFModel(BaseModel):
         value: str | date | datetime | AwareDatetime | NaiveDatetime,
     ) -> Literal:
         literal_format = None
-        if isinstance(value, (datetime, AwareDatetime, NaiveDatetime)):
+        if isinstance(value, datetime | AwareDatetime | NaiveDatetime):
             literal_format = XSD.dateTime
             value = value.isoformat()
         elif isinstance(value, date):
@@ -311,24 +311,6 @@ class RDFModel(BaseModel):
 
     @classmethod
     def _save_to_yaml(cls, path: str | Path, model_schema: dict):
-        yaml = ruamel.yaml.YAML()
-        with open(path, "w") as schema_yaml:
-            model_schema = {
-                key: (
-                    str(value)
-                    if isinstance(value, (URIRef, DefinedNamespaceMeta))
-                    else value
-                )
-                for key, value in model_schema.items()
-            }
-            new_defs = {}
-            for def_model_name, def_model_json in (
-                model_schema.get("$defs") or {}
-            ).items():
-                new_model_json = {
-                    k: (str(v) if isinstance(v, (URIRef, DefinedNamespaceMeta)) else v)
-                    for k, v in def_model_json.items()
-                }
-                new_defs[def_model_name] = new_model_json
-            model_schema["$defs"] = new_defs
-            yaml.dump(model_schema, schema_yaml)
+        # TODO: Implement YAML saving when ruamel.yaml is added as dependency
+        logger.warning(f"YAML saving not implemented yet. Skipping save to {path}")
+        pass

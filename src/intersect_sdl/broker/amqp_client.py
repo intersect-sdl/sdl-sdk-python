@@ -59,9 +59,7 @@ class AMQPClient(BrokerClient):
 
         :return: True if connection established
         """
-        if self.connection.is_closed or self.channel.is_closed:
-            return False
-        return True
+        return not (self.connection.is_closed or self.channel.is_closed)
 
     async def _clear(self) -> None:
         if not self.channel.is_closed:

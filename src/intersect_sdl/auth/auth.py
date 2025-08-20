@@ -28,5 +28,5 @@ async def valid_access_token(access_token: Annotated[str, Depends(oauth_2_scheme
             options={"verify_exp": True},
         )
         return data
-    except jwt.exceptions.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Not authenticated")
+    except jwt.exceptions.InvalidTokenError as e:
+        raise HTTPException(status_code=401, detail="Not authenticated") from e

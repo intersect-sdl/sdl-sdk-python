@@ -26,51 +26,51 @@ class TimeInstance(RDFModel):
     inXSDDate: date = Field(
         default=None,
         description="Position of an instant, expressed using xsd:date",
-        json_schema_extra=dict(rdf_term=TIME.inXSDDate, rdf_type="xsd:date"),
+        json_schema_extra={"rdf_term": TIME.inXSDDate, "rdf_type": "xsd:date"},
     )
     inXSDDateTime: NaiveDatetime = Field(
         default=None,
         description="(deprecated) Position of an instant, expressed using xsd:dateTime",
-        json_schema_extra=dict(
-            rdf_term=TIME.inXSDDateTime, rdf_type="xsd:dateTime", deprecated=True
-        ),
+        json_schema_extra={
+            "rdf_term": TIME.inXSDDateTime, "rdf_type": "xsd:dateTime", "deprecated": True
+        },
     )
     inXSDDateTimeStamp: AwareDatetime = Field(
         default=None,
         description="Position of an instant, expressed using xsd:dateTimeStamp, "
         "in which the time-zone field is mandatory",
-        json_schema_extra=dict(
-            rdf_term=TIME.inXSDDateTimeStamp, rdf_type="xsd:dateTimeStamp"
-        ),
+        json_schema_extra={
+            "rdf_term": TIME.inXSDDateTimeStamp, "rdf_type": "xsd:dateTimeStamp"
+        },
     )
     inXSDgYear: str = Field(
         default=None,
         description="Position of an instant, expressed using xsd:gYear",
         pattern=year_pattern,
-        json_schema_extra=dict(rdf_term=TIME.inXSDgYear, rdf_type="xsd:gYear"),
+        json_schema_extra={"rdf_term": TIME.inXSDgYear, "rdf_type": "xsd:gYear"},
     )
     inXSDgYearMonth: str = Field(
         default=None,
         description="Position of an instant, expressed using xsd:gYearMonth",
         pattern=year_month_pattern,
-        json_schema_extra=dict(
-            rdf_term=TIME.inXSDgYearMonth, rdf_type="xsd:gYearMonth"
-        ),
+        json_schema_extra={
+            "rdf_term": TIME.inXSDgYearMonth, "rdf_type": "xsd:gYearMonth"
+        },
     )
     inTimePosition: TimePosition = Field(
         default=None,
         description="Position of an instant, expressed as a temporal coordinate or "
         "nominal val",
-        json_schema_extra=dict(
-            rdf_term=TIME.inTimePosition, rdf_type=TIME.TimePosition
-        ),
+        json_schema_extra={
+            "rdf_term": TIME.inTimePosition, "rdf_type": TIME.TimePosition
+        },
     )
     inDateTime: GeneralDateTimeDescription = Field(
         default=None,
         description="Position of an instant, expressed using a structured description",
-        json_schema_extra=dict(
-            rdf_term=TIME.inDateTime, rdf_type=TIME.GeneralDateTimeDescription
-        ),
+        json_schema_extra={
+            "rdf_term": TIME.inDateTime, "rdf_type": TIME.GeneralDateTimeDescription
+        },
     )
 
     @model_validator(mode="before")

@@ -39,21 +39,21 @@ class Location(RDFModel):
     geometry: LiteralField | Geometry = Field(
         default=None,
         description="Associates a spatial thing [SDW-BP] with a corresponding geometry.",
-        json_schema_extra=dict(
-            rdf_term=LOCN.geometry,
-            rdf_type="geosparql:wktLiteral",
-            bind_namespace=("locn", str(LOCN)),
-        ),
+        json_schema_extra={
+            "rdf_term": LOCN.geometry,
+            "rdf_type": "geosparql:wktLiteral",
+            "bind_namespace": ("locn", str(LOCN)),
+        },
     )
     bounding_box: LiteralField | str = Field(
         default=None,
         description="The geographic bounding box of a spatial thing [SDW-BP].",
-        json_schema_extra=dict(rdf_term=DCAT.bbox, rdf_type="rdfs_literal"),
+        json_schema_extra={"rdf_term": DCAT.bbox, "rdf_type": "rdfs_literal"},
     )
     centroid: LiteralField = Field(
         default=None,
         description="The geographic center (centroid) of a spatial thing [SDW-BP].",
-        json_schema_extra=dict(rdf_term=DCAT.centroid, rdf_type="geosparql:wktLiteral"),
+        json_schema_extra={"rdf_term": DCAT.centroid, "rdf_type": "geosparql:wktLiteral"},
     )
 
     @field_validator("geometry", "centroid", mode="before")
