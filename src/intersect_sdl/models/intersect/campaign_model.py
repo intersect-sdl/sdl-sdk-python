@@ -1,10 +1,7 @@
-""" Model class for an INTERSECT campaign
-"""
+"""Model class for an INTERSECT campaign"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
-from jsonschema import Draft202012Validator as SchemaValidator
-from model_base import fill_default_from_schema
 from pydantic import BaseModel, ConfigDict, Field, validator
 
 from .task_model import Task
@@ -26,19 +23,19 @@ class Campaign(BaseModel):
     user ID associated with the campaign
     (TODO this should not be in the DTO but should be in the Entity (passed through HTTP headers))
     """
-    description: Optional[str] = Field(default=None)
+    description: str | None = Field(default=None)
     """
     additional information about the campaign, for display purposes only
     """
     # NOTE: pydantic does not actually check against "minProperties",
     # but the value appears as-is in the actual schema
-    tasks: Dict[str, Task] = Field(minProperties=1)
+    tasks: dict[str, Task] = Field(minProperties=1)
     """
     action items for INTERSECT services to accomplish in the service of the broader campaign.
 
     Key is the task name, value are all of the task parameters
     """
-    objectives: Dict[str, Any] = Field(default={})
+    objectives: dict[str, Any] = Field(default={})
     """
     objectives for the overall campaign (dynamic map)
 
@@ -73,8 +70,15 @@ class Campaign(BaseModel):
                                 "maxItems": 2,
                                 "default": [25, 25],
                             },
-                            "window_size": {"type": "number", "exclusiveMinimum": 0, "default": 16},
-                            "frame_parameters": {"type": "object", "additionalProperties": True},
+                            "window_size": {
+                                "type": "number",
+                                "exclusiveMinimum": 0,
+                                "default": 16,
+                            },
+                            "frame_parameters": {
+                                "type": "object",
+                                "additionalProperties": True,
+                            },
                         },
                     },
                     "arguments": {
@@ -91,7 +95,11 @@ class Campaign(BaseModel):
                         "description": "arguments sent to the nionswift adapter",
                         "type": "object",
                         "properties": {
-                            "initial_points": {"type": "number", "minimum": 0, "default": 0}
+                            "initial_points": {
+                                "type": "number",
+                                "minimum": 0,
+                                "default": 0,
+                            }
                         },
                     },
                     "arguments": {"initial_points": 0},

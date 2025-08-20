@@ -1,13 +1,19 @@
-from typing import Any, List, Dict
+from typing import Any
+
 from sqlalchemy import (
-    create_engine,
-    Table,
     MetaData,
+    Table,
+    create_engine,
     select,
-    update as sa_update,
+)
+from sqlalchemy import (
     delete as sa_delete,
 )
+from sqlalchemy import (
+    update as sa_update,
+)
 from sqlalchemy.orm import sessionmaker
+
 from .capabilities import TableStore
 
 
@@ -31,7 +37,7 @@ class SQLDataStore(TableStore):
         self.metadata = MetaData(bind=self.engine)
         self.Session = sessionmaker(bind=self.engine)
 
-    def insert(self, table: str, record: Dict[str, Any]) -> Any:
+    def insert(self, table: str, record: dict[str, Any]) -> Any:
         """
         Insert a record into a specified table and return an identifier.
 
@@ -53,8 +59,8 @@ class SQLDataStore(TableStore):
             return result.inserted_primary_key
 
     def select(
-        self, table: str, filters: Dict[str, Any] = None
-    ) -> List[Dict[str, Any]]:
+        self, table: str, filters: dict[str, Any] = None
+    ) -> list[dict[str, Any]]:
         """
         Retrieve records from a specified table matching optional filters.
 
@@ -80,7 +86,7 @@ class SQLDataStore(TableStore):
             return [dict(row._mapping) for row in result]
 
     def update_record(
-        self, table: str, record_id: Any, updates: Dict[str, Any]
+        self, table: str, record_id: Any, updates: dict[str, Any]
     ) -> None:
         """
         Update a record in a table given its identifier and update fields.

@@ -1,10 +1,10 @@
-from typing import List, NewType, Union
+from typing import NewType
 
 from pydantic import AnyHttpUrl, ConfigDict, Field
 from rdflib.namespace import DCAT, FOAF
 
-from intersect_sdl.rdf import RDFModel
 from intersect_sdl.namespaces.DCAT import DCATv3
+from intersect_sdl.rdf import RDFModel
 
 from .dcat_dataservice import DataService
 from .dcat_dataset import DCATDataset
@@ -35,17 +35,17 @@ class DCATCatalog(DCATDataset):
         ),
         default=None,
     )
-    dataset: List[Union[AnyHttpUrl, DCATDataset]] | None = Field(
+    dataset: list[AnyHttpUrl | DCATDataset] | None = Field(
         default=None,
         description="A dataset that is listed in the catalog.",
         json_schema_extra=dict(rdf_term=DCAT.dataset, rdf_type="uri"),
     )
-    service: List[Union[AnyHttpUrl, DataService]] | None = Field(
+    service: list[AnyHttpUrl | DataService] | None = Field(
         default=None,
         description="A service that is listed in the catalog.",
         json_schema_extra=dict(rdf_term=DCAT.service, rdf_type="uri"),
     )
-    catalog: List[Union[AnyHttpUrl, DCATCatalog]] | None = Field(
+    catalog: list[AnyHttpUrl | DCATCatalog] | None = Field(
         default=None,
         description="A catalog that is listed in the catalog.",
         json_schema_extra=dict(rdf_term=DCAT.catalog, rdf_type="uri"),
@@ -58,12 +58,12 @@ class DCATCatalog(DCATDataset):
     """
         !note: Property added in this context in DCAT 3.
     """
-    resource: List[Union[AnyHttpUrl, DCATResource]] | None = Field(
+    resource: list[AnyHttpUrl | DCATResource] | None = Field(
         default=None,
         description="A resource that is listed in the catalog.",
         json_schema_extra=dict(rdf_term=DCATv3.resource, rdf_type="uri"),
     )
-    themes: List[AnyHttpUrl] | None = Field(
+    themes: list[AnyHttpUrl] | None = Field(
         default=None,
         description="A knowledge organization system (KOS) used to classify the resources documented in the catalog "
         "(e.g., datasets and services).",

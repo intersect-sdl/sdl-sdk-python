@@ -1,11 +1,11 @@
-from typing import Any, Dict, Union
+from typing import Any
 
 from pydantic import ConfigDict, Field, field_validator, model_validator
 from rdflib import TIME
 from rdflib.namespace import DCAT, DCTERMS
 
-from intersect_sdl.rdf import LiteralField, RDFModel
 from intersect_sdl.models.validator.forceLiteral import forceLiteralField
+from intersect_sdl.rdf import LiteralField, RDFModel
 
 from .timeInstance import TimeInstance
 
@@ -46,12 +46,12 @@ class PeriodOfTime(RDFModel):
 
     @field_validator("start_date", "end_date", mode="before")
     @classmethod
-    def convert_to_literal(cls, value: Union[str, LiteralField]) -> LiteralField:
+    def convert_to_literal(cls, value: str | LiteralField) -> LiteralField:
         return forceLiteralField(value)
 
     @model_validator(mode="before")
     @classmethod
-    def validate(cls, data: Dict) -> Dict[str, Any]:
+    def validate(cls, data: dict) -> dict[str, Any]:
         if (data.get("start_date") and (data.get("beginning") or data.get("end"))) or (
             data.get("end_date") and (data.get("end") or data.get("beginning"))
         ):

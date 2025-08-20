@@ -13,9 +13,7 @@ oauth_2_scheme = OAuth2AuthorizationCodeBearer(
 )
 
 
-async def valid_access_token(
-    access_token: Annotated[str, Depends(oauth_2_scheme)]
-):
+async def valid_access_token(access_token: Annotated[str, Depends(oauth_2_scheme)]):
     url = "http://path/to/realm/protocol/openid-connect/certs"
     optional_custom_headers = {"User-agent": "custom-user-agent"}
     jwks_client = jwt.PyJWKClient(url, headers=optional_custom_headers)

@@ -16,5 +16,5 @@ __all__ = [
     "Greg",
     "DCATv3",
     "GEOSPARQL",
-    "LOCN"
+    "LOCN",
 ]

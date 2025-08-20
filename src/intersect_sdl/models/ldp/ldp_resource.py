@@ -1,11 +1,10 @@
 from abc import ABCMeta
 
-from pydantic import AnyHttpUrl, Field, ConfigDict
+from pydantic import AnyHttpUrl, ConfigDict, Field
 from rdflib import DCTERMS, RDF, RDFS
-from typing import List, Union
 
-from intersect_sdl.rdf.rdf_model import RDFModel
 from intersect_sdl.namespaces import LDP
+from intersect_sdl.rdf.rdf_model import RDFModel
 
 
 class Resource(RDFModel, metaclass=ABCMeta):
@@ -26,7 +25,7 @@ class Resource(RDFModel, metaclass=ABCMeta):
         },
     )
 
-    member: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    member: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "LDP servers should use this predicate as the membership predicate if there is no obvious predicate from an application vocabulary to use.",
@@ -35,7 +34,7 @@ class Resource(RDFModel, metaclass=ABCMeta):
         },
         default=None,
     )
-    constrainedBy: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    constrainedBy: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Links a resource with constraints that the server requires requests like creation and update to conform to.",
@@ -70,7 +69,7 @@ class Container(RDFSource):
         },
     )
 
-    hasMemberRelation: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    hasMemberRelation: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Indicates which predicate is used in membership triples, and that the membership triple pattern is < membership-constant-URI , object-of-hasMemberRelation, member-URI >.",
@@ -79,7 +78,7 @@ class Container(RDFSource):
         },
         default=None,
     )
-    isMemberOfRelation: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    isMemberOfRelation: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Indicates which predicate is used in membership triples, and that the membership triple pattern is < member-URI , object-of-isMemberOfRelation, membership-constant-URI >.",
@@ -88,7 +87,7 @@ class Container(RDFSource):
         },
         default=None,
     )
-    membershipResource: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    membershipResource: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": """Indicates the membership-constant-URI in a membership triple.
@@ -100,7 +99,7 @@ class Container(RDFSource):
         },
         default=None,
     )
-    insertedContentRelation: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    insertedContentRelation: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Indicates which triple in a creation request should be used as the member-URI value in the membership triple added when the creation request is successful.",
@@ -109,7 +108,7 @@ class Container(RDFSource):
         },
         default=None,
     )
-    contains: AnyHttpUrl | List[AnyHttpUrl] | None = Field(
+    contains: AnyHttpUrl | list[AnyHttpUrl] | None = Field(
         json_schema_extra={
             "default": None,
             "description": "Links a container with resources created through the container.",
@@ -178,7 +177,7 @@ class PreferMinimalContainer(Resource):
 class Page(Resource):
     """URI signifying that the resource is an in-sequence page resource, as defined by LDP Paging. Typically used on Link rel='type' response headers."""
 
-    pageSortCriteria: Union[AnyHttpUrl | List[AnyHttpUrl]] = Field(
+    pageSortCriteria: AnyHttpUrl | list[AnyHttpUrl] = Field(
         json_schema_extra={
             "default": None,
             "description": "Links a container with resources created through the container.",

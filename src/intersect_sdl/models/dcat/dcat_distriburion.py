@@ -1,14 +1,12 @@
 from abc import ABCMeta
 from datetime import date, datetime
-from typing import List, Union
 
-from pydantic import (AnyHttpUrl, AwareDatetime, ConfigDict, Field,
-                      NaiveDatetime)
+from pydantic import AnyHttpUrl, AwareDatetime, ConfigDict, Field, NaiveDatetime
 from rdflib.namespace import DCAT, DCTERMS, ODRL2
 
-from intersect_sdl.rdf import LiteralField, RDFModel
-from intersect_sdl.namespaces.DCAT import DCATv3
 from intersect_sdl.models.odrl import ODRLPolicy
+from intersect_sdl.namespaces.DCAT import DCATv3
+from intersect_sdl.rdf import LiteralField, RDFModel
 
 from .dcat_resource import AccessRights
 
@@ -55,7 +53,7 @@ class Distribution(RDFModel, metaclass=ABCMeta):
         description="An established standard to which the described resource conforms.",
         json_schema_extra=dict(rdf_term=DCTERMS.conformsTo, rdf_type="uri"),
     )
-    description: List[LiteralField] = Field(
+    description: list[LiteralField] = Field(
         description="A free-text account of the resource.",
         json_schema_extra={"rdf_term": DCTERMS.description, "rdf_type": "literal"},
     )
@@ -75,23 +73,23 @@ class Distribution(RDFModel, metaclass=ABCMeta):
         description="A legal document under which the resource is made available.",
         json_schema_extra=dict(rdf_term=DCTERMS.license, rdf_type="uri"),
     )
-    media_type: Union[LiteralField, AnyHttpUrl] = Field(
+    media_type: LiteralField | AnyHttpUrl = Field(
         default=None,
         description="The media type of the distribution as defined by IANA [IANA-MEDIA-TYPES].",
         json_schema_extra=dict(rdf_term=DCATv3.mediaType, rdf_type="uri"),
     )
-    package_format: Union[LiteralField, AnyHttpUrl] = Field(
+    package_format: LiteralField | AnyHttpUrl = Field(
         default=None,
         description="The package format of the distribution in which one or more data files are"
         "grouped together, e.g., to enable a set of related files to be downloaded together.",
         json_schema_extra=dict(rdf_term=DCATv3.packageFormat, rdf_type="uri"),
     )
-    release_date: Union[str, datetime, date, AwareDatetime, NaiveDatetime] = Field(
+    release_date: str | datetime | date | AwareDatetime | NaiveDatetime = Field(
         default=None,
         description="Date of formal issuance (e.g., publication) of the resource.",
         json_schema_extra=dict(rdf_term=DCTERMS.issued, rdf_type="datetime_literal"),
     )
-    rights: Union[LiteralField, AnyHttpUrl] = Field(
+    rights: LiteralField | AnyHttpUrl = Field(
         default=None,
         description="Information about rights held in and over the distribution. Recommended practice is to refer to "
         "a rights statement with a URI. If this is not possible or feasible, a literal value (name, label, "
@@ -101,18 +99,22 @@ class Distribution(RDFModel, metaclass=ABCMeta):
     spatial_resolution: LiteralField = Field(
         default=None,
         description="The minimum spatial separation resolvable in a dataset distribution, measured in meters.",
-        json_schema_extra=dict(rdf_term=DCATv3.spatialResolutionInMeters, rdf_type="datetime_literal"),
+        json_schema_extra=dict(
+            rdf_term=DCATv3.spatialResolutionInMeters, rdf_type="datetime_literal"
+        ),
     )
     temporal_resolution: LiteralField = Field(
         default=None,
         description="Minimum time period resolvable in the dataset distribution.",
-        json_schema_extra=dict(rdf_term=DCAT.temporalResolution, rdf_type="datetime_literal"),
+        json_schema_extra=dict(
+            rdf_term=DCAT.temporalResolution, rdf_type="datetime_literal"
+        ),
     )
-    title: List[LiteralField] = Field(
+    title: list[LiteralField] = Field(
         description="A name given to the resource.",
         json_schema_extra={"rdf_term": DCTERMS.title, "rdf_type": "rdfs_literal"},
     )
-    update_date: Union[str, date, AwareDatetime, NaiveDatetime] = Field(
+    update_date: str | date | AwareDatetime | NaiveDatetime = Field(
         default=None,
         description="Most recent date on which the resource was changed, updated or modified.",
         json_schema_extra=dict(rdf_term=DCTERMS.modified, rdf_type="datetime_literal"),

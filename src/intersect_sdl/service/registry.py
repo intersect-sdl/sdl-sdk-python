@@ -1,11 +1,9 @@
-from email.policy import default
-from re import S
-import requests
-from rdflib import Graph, URIRef, Literal
-from rdflib.namespace import RDF, RDFS, DCTERMS, DCAT, SOSA, PROV
 import uuid
 from pathlib import Path
-from typing import Optional, Dict, Union
+
+import requests
+from rdflib import Graph, Literal, URIRef
+from rdflib.namespace import DCAT, DCTERMS, PROV, RDF, RDFS, SOSA
 
 
 class TransportLayer:
@@ -16,9 +14,7 @@ class TransportLayer:
     It can be subclassed to support alternative transports (e.g., SPARQL endpoints, MQTT brokers).
     """
 
-    def post_json(
-        self, url: str, payload: Dict[str, Union[str, None]]
-    ) -> requests.Response:
+    def post_json(self, url: str, payload: dict[str, str | None]) -> requests.Response:
         """
         Sends a JSON payload to the given URL.
 
@@ -50,13 +46,12 @@ class TransportLayer:
 
 
 class SDLRegistryClient:
-
     def __init__(
         self,
         base_url: str,
         namespace_base: str = "https://acl-sdl.ornl.gov",
         data_base: str = "https://acl-sdl.ornl.gov/minio",
-        transport: Optional[TransportLayer] = None,
+        transport: TransportLayer | None = None,
     ) -> None:
         """
         Initialize the SDL registry client.
@@ -90,7 +85,7 @@ class SDLRegistryClient:
         self,
         type: str,
         label: str,
-        description: Optional[str] = None,
+        description: str | None = None,
         store: str = "default",
     ) -> str:
         """
@@ -105,7 +100,7 @@ class SDLRegistryClient:
         Returns:
             str: The URI of the registered entity.
         """
-        payload: Dict[str, Optional[str]] = {
+        payload: dict[str, str | None] = {
             "type": type,
             "label": label,
             "description": description,
@@ -121,7 +116,7 @@ class SDLRegistryClient:
         label: str,
         media_type: str,
         store: str = "default",
-        was_generated_by: Optional[str] = None,
+        was_generated_by: str | None = None,
     ) -> str:
         """
         Register a dcat:Distribution for a local file and return its URI.
@@ -169,7 +164,7 @@ class SDLRegistryClient:
         observed_property: str,
         distribution_uri: str,
         store: str = "default",
-        was_generated_by: Optional[str] = None,
+        was_generated_by: str | None = None,
     ) -> str:
         """
         Register a sosa:Observation linked to a feature of interest and a data distribution.
@@ -213,9 +208,9 @@ class SDLRegistryClient:
     def register_sample(
         self,
         label: str,
-        description: Optional[str] = None,
+        description: str | None = None,
         store: str = "default",
-        was_generated_by: Optional[str] = None,
+        was_generated_by: str | None = None,
     ) -> str:
         """
         Register a sample (prov:Entity) created during a synthesis or other activity.

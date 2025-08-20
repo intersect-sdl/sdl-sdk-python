@@ -17,5 +17,6 @@ __all__ = [
     "vcard",
 ]
 
+
 def __dir__() -> "list[str]":
     return list(__all__)

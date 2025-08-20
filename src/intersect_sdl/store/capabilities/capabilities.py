@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
-from typing import Any, List, Dict
+from typing import Any
+
 from rdflib import Graph
 
 
@@ -85,18 +86,18 @@ class TableStore(ABC):
     """
 
     @abstractmethod
-    def insert(self, table: str, record: Dict[str, Any]) -> Any:
+    def insert(self, table: str, record: dict[str, Any]) -> Any:
         pass
 
     @abstractmethod
     def select(
-        self, table: str, filters: Dict[str, Any] | None = None
-    ) -> List[Dict[str, Any]]:
+        self, table: str, filters: dict[str, Any] | None = None
+    ) -> list[dict[str, Any]]:
         pass
 
     @abstractmethod
     def update_record(
-        self, table: str, record_id: Any, updates: Dict[str, Any]
+        self, table: str, record_id: Any, updates: dict[str, Any]
     ) -> None:
         pass
 
@@ -111,18 +112,18 @@ class DocumentStore(ABC):
     """
 
     @abstractmethod
-    def insert_document(self, collection: str, document: Dict[str, Any]) -> Any:
+    def insert_document(self, collection: str, document: dict[str, Any]) -> Any:
         pass
 
     @abstractmethod
     def find_documents(
-        self, collection: str, query: Dict[str, Any]
-    ) -> List[Dict[str, Any]]:
+        self, collection: str, query: dict[str, Any]
+    ) -> list[dict[str, Any]]:
         pass
 
     @abstractmethod
     def update_document(
-        self, collection: str, document_id: Any, updates: Dict[str, Any]
+        self, collection: str, document_id: Any, updates: dict[str, Any]
     ) -> None:
         pass
 

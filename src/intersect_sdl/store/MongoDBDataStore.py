@@ -1,5 +1,7 @@
-from typing import Any, List, Dict
+from typing import Any
+
 from pymongo import MongoClient
+
 from .capabilities import DocumentStore
 
 
@@ -24,7 +26,7 @@ class MongoDBDataStore(DocumentStore):
         self.client = MongoClient(uri)
         self.db = self.client[database]
 
-    def insert_document(self, collection: str, document: Dict[str, Any]) -> Any:
+    def insert_document(self, collection: str, document: dict[str, Any]) -> Any:
         """
         Insert a new document into a collection and return its identifier.
 
@@ -44,8 +46,8 @@ class MongoDBDataStore(DocumentStore):
         return result.inserted_id
 
     def find_documents(
-        self, collection: str, query: Dict[str, Any]
-    ) -> List[Dict[str, Any]]:
+        self, collection: str, query: dict[str, Any]
+    ) -> list[dict[str, Any]]:
         """
         Find documents in a collection matching a query filter.
 
@@ -64,7 +66,7 @@ class MongoDBDataStore(DocumentStore):
         return list(self.db[collection].find(query))
 
     def update_document(
-        self, collection: str, document_id: Any, updates: Dict[str, Any]
+        self, collection: str, document_id: Any, updates: dict[str, Any]
     ) -> None:
         """
         Update a document in a collection by its identifier.

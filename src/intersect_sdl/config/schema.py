@@ -1,5 +1,4 @@
 from pydantic import BaseModel, Field
-from typing import Optional, List
 
 
 class BrokerConfig(BaseModel):
@@ -44,9 +43,9 @@ class HierarchyConfig(BaseModel):
 
     organization: str = Field(default="organization")
     facility: str = Field(default="facility")
-    system: Optional[str] = Field(default="system")
-    subsystem: Optional[str] = Field(default="subsystem")
-    service: Optional[str] = Field(default="service")
+    system: str | None = Field(default="system")
+    subsystem: str | None = Field(default="subsystem")
+    service: str | None = Field(default="service")
 
 
 class AppConfig(BaseModel):
@@ -68,4 +67,4 @@ class AppConfig(BaseModel):
     debug: bool = Field(default=False)
     log_level: str = Field(default="info")
     hierarchy: HierarchyConfig = Field(default_factory=HierarchyConfig)
-    brokers: List[BrokerConfig]
+    brokers: list[BrokerConfig]

@@ -1,5 +1,4 @@
 import re
-from typing import List, Union
 
 from pydantic import AnyHttpUrl, AnyUrl, ConfigDict, Field, field_validator
 from pydantic.networks import validate_email
@@ -25,12 +24,12 @@ class VCard(RDFModel):
         }
     )
 
-    hasEmail: List[AnyUrl] = Field(
+    hasEmail: list[AnyUrl] = Field(
         default=None,
         description="The email address as a mailto URI",
         json_schema_extra=dict(rdf_term=VCARD.hasEmail, rdf_type="uri"),
     )
-    full_name: List[Union[str, LiteralField]] = Field(
+    full_name: list[str | LiteralField] = Field(
         default=None,
         description="The full name of the object (as a single string). "
         "This is the only mandatory property.",
@@ -51,7 +50,7 @@ class VCard(RDFModel):
 
     @field_validator("hasEmail", mode="before")
     @classmethod
-    def _validate_email(cls, value: Union[str, AnyUrl]) -> List[AnyUrl]:
+    def _validate_email(cls, value: str | AnyUrl) -> list[AnyUrl]:
         """
         Checks if provided value is a valid email or mailto URI, fulfills an email to mailto URI
         """

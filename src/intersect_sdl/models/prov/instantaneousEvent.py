@@ -1,7 +1,4 @@
-from typing import Union
-
-from pydantic import (AnyHttpUrl, AwareDatetime, ConfigDict, Field,
-                      NaiveDatetime)
+from pydantic import AnyHttpUrl, AwareDatetime, ConfigDict, Field, NaiveDatetime
 from rdflib import PROV
 
 from intersect_sdl.rdf import RDFModel
@@ -24,7 +21,7 @@ class InstantaneousEvent(RDFModel):
         }
     )
 
-    atTime: Union[NaiveDatetime, AwareDatetime] = Field(
+    atTime: NaiveDatetime | AwareDatetime = Field(
         default=None,
         description="The PROV data model is implicitly based on a notion of instantaneous events (or just events), "
         "that mark transitions in the world. Events include generation, usage, or invalidation of entities,"

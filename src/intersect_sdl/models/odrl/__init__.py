@@ -1,5 +1,3 @@
 from .policy import ODRLPolicy
 
-__all__ = {
-    ODRLPolicy
-}
+__all__ = {ODRLPolicy}

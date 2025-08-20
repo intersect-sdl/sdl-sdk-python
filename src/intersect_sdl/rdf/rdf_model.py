@@ -2,10 +2,8 @@ import json
 import re
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any
 from typing import Literal as typingLiteral
-from typing import Type, Union
-
 
 from loguru import logger
 from pydantic import (
@@ -16,8 +14,6 @@ from pydantic import (
     Field,
     JsonValue,
     NaiveDatetime,
-    field_validator,
-    model_validator,
 )
 from pydantic.fields import FieldInfo, PydanticUndefined
 from rdflib import XSD, BNode, Graph, Literal, URIRef
@@ -33,7 +29,7 @@ BIND_NAMESPACE_KEY = "bind_namespace"
 class ModelAnnotationUtil:
     """A util class for quick access to RDFModel fields info"""
 
-    def __init__(self, model: Type[BaseModel]):
+    def __init__(self, model: type[BaseModel]):
         self.fields = model.model_fields
 
     def get_names(self) -> list[str]:
@@ -102,7 +98,7 @@ class LiteralField(BaseModel):
     as per http://www.w3.org/TR/rdf-concepts/#section-Graph-Literal
     """
 
-    datatype: Union[AnyUrl, str] | None = Field(
+    datatype: AnyUrl | str | None = Field(
         description="datatype,"
         "see https://www.w3.org/TR/xmlschema-2/#built-in-datatypes",
         default=None,
@@ -168,9 +164,9 @@ class RDFModel(BaseModel):
     def to_graph_node(
         self,
         graph: Graph,
-        subject: Union[URIRef, BNode],
+        subject: URIRef | BNode,
         node_predicate: URIRef,
-        node_type: Union[URIRef, List[URIRef]],
+        node_type: URIRef | list[URIRef],
     ) -> Graph:
         node_to_add = BNode()
         graph.add((subject, node_predicate, node_to_add))
@@ -209,7 +205,7 @@ class RDFModel(BaseModel):
                 bind_namespace = self.model_fields[field].json_schema_extra.get(
                     BIND_NAMESPACE_KEY
                 )
-                if not isinstance(value, List):
+                if not isinstance(value, list):
                     value = [value]
                 for item in value:
                     if issubclass(type(item), RDFModel):
@@ -238,7 +234,7 @@ class RDFModel(BaseModel):
 
     @staticmethod
     def _convert_to_datetime_literal(
-        value: Union[str, date, datetime, AwareDatetime, NaiveDatetime],
+        value: str | date | datetime | AwareDatetime | NaiveDatetime,
     ) -> Literal:
         literal_format = None
         if isinstance(value, (datetime, AwareDatetime, NaiveDatetime)):
@@ -263,7 +259,7 @@ class RDFModel(BaseModel):
             )
         return Literal(value, datatype=literal_format)
 
-    def _convert_to_rdf_type(self, rdf_type: str, value: Any) -> Union[URIRef, Literal]:
+    def _convert_to_rdf_type(self, rdf_type: str, value: Any) -> URIRef | Literal:
         if rdf_type.startswith("xsd:"):
             xsd_attribute = getattr(XSD, rdf_type.split(":")[-1])
             return Literal(value, datatype=xsd_attribute)
@@ -289,7 +285,7 @@ class RDFModel(BaseModel):
     @classmethod
     def save_schema_to_file(
         cls,
-        path: Union[str, Path],
+        path: str | Path,
         file_format: typingLiteral["json", "yaml", "yml"] = None,
     ):
         if file_format is None:
@@ -309,12 +305,12 @@ class RDFModel(BaseModel):
             logger.error(f"Following error occurred while saving model to file: {e}")
 
     @classmethod
-    def _save_to_json(cls, path: Union[str, Path], model_schema: Dict):
+    def _save_to_json(cls, path: str | Path, model_schema: dict):
         with open(path, "w") as schema_file:
             json.dump(model_schema, schema_file, indent=2)
 
     @classmethod
-    def _save_to_yaml(cls, path: Union[str, Path], model_schema: Dict):
+    def _save_to_yaml(cls, path: str | Path, model_schema: dict):
         yaml = ruamel.yaml.YAML()
         with open(path, "w") as schema_yaml:
             model_schema = {

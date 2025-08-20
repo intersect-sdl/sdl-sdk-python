@@ -11,5 +11,5 @@ __all__ = [
     "DCATCatalog",
     "DataService",
     "DatasetSeries",
-    "Distribution"
+    "Distribution",
 ]

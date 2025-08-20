@@ -6,18 +6,20 @@ class ADMS(DefinedNamespace):
     """
     Namespace for ADMS Vocabulary
 
-    ADMS, the Asset Description Metadata Schema, is a vocabulary for describing semantic assets (or just 'Assets'), 
-    defined as highly reusable metadata (e.g. XML schemata, generic data models) and reference data (e.g. code lists, 
+    ADMS, the Asset Description Metadata Schema, is a vocabulary for describing semantic assets (or just 'Assets'),
+    defined as highly reusable metadata (e.g. XML schemata, generic data models) and reference data (e.g. code lists,
     taxonomies, dictionaries, vocabularies).
 
-    Generated based on https://uri.semic.eu/w3c/ns/adms.ttl 
+    Generated based on https://uri.semic.eu/w3c/ns/adms.ttl
     Date: 2024-02-26 05
     """
 
     # http://www.w3.org/2002/07/owl#ObjectProperty
     identifier: URIRef  # Links a resource to an adms:Identifier class.
     includedAsset: URIRef  # An Asset that is contained in the Asset being described, e.g. when there are several vocabularies defined in a single document.
-    interoperabilityLevel: URIRef  # The interoperability level for which the Asset is relevant.
+    interoperabilityLevel: (
+        URIRef  # The interoperability level for which the Asset is relevant.
+    )
     last: URIRef  # A link to the current or latest version of the Asset.
     next: URIRef  # A link to the next version of the Asset.
     prev: URIRef  # A link to the previous version of the Asset.
@@ -40,6 +42,7 @@ class ADMS(DefinedNamespace):
 
 class ADMSStatus(DefinedNamespace):
     """"""
+
     Completed: URIRef
     Deprecated: URIRef
     UnderDevelopment: URIRef

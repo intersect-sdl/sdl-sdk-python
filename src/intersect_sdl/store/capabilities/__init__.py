@@ -1,10 +1,10 @@
 from .capabilities import (
-    Queryable,
-    Updatable,
+    DocumentStore,
     GraphStore,
     ObjectStore,
-    DocumentStore,
+    Queryable,
     TableStore,
+    Updatable,
 )
 
 __all__ = [

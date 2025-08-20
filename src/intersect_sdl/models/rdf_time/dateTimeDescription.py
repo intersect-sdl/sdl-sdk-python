@@ -1,5 +1,4 @@
 from typing import Literal as typingLiteral
-from typing import Union
 
 from pydantic import ConfigDict, Field, field_validator
 from rdflib import TIME, URIRef
@@ -109,7 +108,7 @@ class DateTimeDescription(GeneralDateTimeDescription):
 
     @field_validator("dayOfWeek", "monthOfYear", mode="before")
     @classmethod
-    def force_uriref(cls, value: Union[str, DayOfWeek, MonthOfYear]) -> URIRef:
+    def force_uriref(cls, value: str | DayOfWeek | MonthOfYear) -> URIRef:
         """
         In case data is provided as json URIRef references are strings, they are converted to URIRef before
          type/values checks on model instantiation

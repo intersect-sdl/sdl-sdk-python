@@ -1,9 +1,11 @@
+import hashlib
+
 from fastapi import Request, Response
-from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from rdflib import Graph
+from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
+
 from .config import LDPSettings
 from .prefer import parse_prefer_header
-import hashlib
 
 settings = LDPSettings()
 

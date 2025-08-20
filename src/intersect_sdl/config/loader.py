@@ -1,13 +1,15 @@
 import os
+
 import yaml
 from dotenv import load_dotenv
-from pydantic import ValidationError
 from loguru import logger
+from pydantic import ValidationError
+
 from .schema import AppConfig
 
 
 def load_yaml_config(path: str) -> dict[str, str | int]:
-    with open(path, "r") as f:
+    with open(path) as f:
         return yaml.safe_load(f)
 
 

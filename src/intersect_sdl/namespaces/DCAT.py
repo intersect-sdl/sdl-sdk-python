@@ -3,6 +3,7 @@ from rdflib import DCAT, URIRef
 
 class DCATv3(DCAT):
     """Extends DCAT namespace with properties added in v3"""
+
     # http://www.w3.org/2002/07/owl#ObjectProperty
     version: URIRef
     previousVersion: URIRef

@@ -12,10 +12,12 @@ class End(InstantaneousEvent, EntityInfluence):
     An end may refer to a trigger entity that terminated the activity, or to an activity, known as ender that generated
     the trigger.
     """
+
     model_config = ConfigDict(
         json_schema_extra={
             "$ontology": "https://www.w3.org/TR/prov-o/",
             "$namespace": str(PROV),
             "$IRI": PROV.End,
-            "$prefix": "prov"
-        })
+            "$prefix": "prov",
+        }
+    )

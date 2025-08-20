@@ -1,7 +1,7 @@
-from typing import Any, Dict
+from typing import Any
 
 
-def fill_default_from_schema(json_dict: Dict[str, Any], schema: Dict[str, Any]):
+def fill_default_from_schema(json_dict: dict[str, Any], schema: dict[str, Any]):
     """
     set default values in a JSON schema recursively
 
@@ -10,12 +10,16 @@ def fill_default_from_schema(json_dict: Dict[str, Any], schema: Dict[str, Any]):
     """
     for key in schema["properties"]:
         if "properties" in schema["properties"][key].keys():
-            if key not in json_dict.keys():
-                json_dict[key] = fill_default_from_schema(dict(), schema["properties"][key])
+            if key not in json_dict:
+                json_dict[key] = fill_default_from_schema(
+                    dict(), schema["properties"][key]
+                )
             else:
-                json_dict[key] = fill_default_from_schema(json_dict[key], schema["properties"][key])
+                json_dict[key] = fill_default_from_schema(
+                    json_dict[key], schema["properties"][key]
+                )
             if len(json_dict[key]) == 0:  # No default found inside
                 del json_dict[key]
-        elif key not in json_dict.keys() and "default" in schema["properties"][key].keys():
+        elif key not in json_dict and "default" in schema["properties"][key].keys():
             json_dict[key] = schema["properties"][key]["default"]
     return json_dict

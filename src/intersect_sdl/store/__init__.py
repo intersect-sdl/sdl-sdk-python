@@ -1,4 +1,3 @@
-
 """Storage abstractions used throughout the SDL code base.
 
 This package exposes high level store implementations as well as the

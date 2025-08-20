@@ -1,10 +1,10 @@
-from typing import List, Literal, TypedDict
+from typing import Literal, TypedDict
 
 
 class PreferHeader(TypedDict):
     return_: Literal["representation", "minimal"]
-    include: List[str]
-    omit: List[str]
+    include: list[str]
+    omit: list[str]
 
 
 def parse_prefer_header(header_value: str) -> PreferHeader:

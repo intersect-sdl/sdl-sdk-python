@@ -6,6 +6,7 @@ from intersect_sdl.namespaces import Greg
 
 GREG_URL = "http://www.opengis.net/def/uom/ISO-8601/0/Gregorian"
 
+
 class DayOfWeek(Enum):
     Monday = TIME.Monday
     Tuesday = TIME.Tuesday

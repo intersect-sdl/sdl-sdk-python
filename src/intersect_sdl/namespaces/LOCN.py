@@ -7,14 +7,19 @@ class LOCN(DefinedNamespace):
     ISA Location Core Vocabulary Namespace
     https://semiceu.github.io/Core-Location-Vocabulary/releases/w3c/locn.ttl
     """
+
     # http://www.w3.org/2002/07/owl#ObjectProperty
     address: URIRef  # The locn:address property relationship associates any resource with the locn:Address class
     addressArea: URIRef  # The name or names of a geographic area or locality that groups a number of addressable objects for addressing purposes, without being an administrative unit. This would typically be part of a city, a neighbourhood or village.
     addressId: URIRef  # The concept of adding a globally unique identifier for each instance of an address is a crucial part of the INSPIRE data spec.
     adminUnitL1: URIRef  # Best practice is to use the ISO 3166-1 code but if this is inappropriate for the context, country names should be provided in a consistent manner to reduce ambiguity. For example, either write 'United Kingdom' or 'UK' consistently throughout the data set and avoid mixing the two.
     adminUnitL2: URIRef  # The region of the address, usually a county, state or other such area that typically encompasses several localities. The domain of  locn:adminUnitL2 is locn:Address and the range is a literal, conceptually defined by the INSPIRE Geographical Name data type.
-    fullAddress: URIRef  # The complete address written as a string, with or without formatting.
-    geographicName: URIRef  # A geographic name is a proper noun applied to a spatial object.
+    fullAddress: (
+        URIRef  # The complete address written as a string, with or without formatting.
+    )
+    geographicName: (
+        URIRef  # A geographic name is a proper noun applied to a spatial object.
+    )
     geometry: URIRef  # Associates any resource with the corresponding geometry.
     location: URIRef  # The location property links any resource to the Location Class. Asserting the location relationship implies only that the domain has some connection to a Location in time or space. It does not imply that the resource is necessarily at that location at the time when the assertion is made.
     locatorDesignator: URIRef  # A number or a sequence of characters that uniquely identifies the locator within the relevant scope(s). The full identification of the locator could include one or more locator designators.

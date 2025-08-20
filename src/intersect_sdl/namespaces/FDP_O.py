@@ -7,6 +7,7 @@ from rdflib.namespace import DefinedNamespace, Namespace
 
 class FDPO(DefinedNamespace):
     """Extends DCAT namespace with properties added in v3"""
+
     # http://www.w3.org/2002/07/owl#ObjectProperty
     repositoryIdentifier: URIRef
 

@@ -1,9 +1,8 @@
 from datetime import date
-from typing import Any, Dict
+from typing import Any
 
 from loguru import logger
-from pydantic import (AwareDatetime, ConfigDict, Field, NaiveDatetime,
-                      model_validator)
+from pydantic import AwareDatetime, ConfigDict, Field, NaiveDatetime, model_validator
 from rdflib import TIME
 
 from intersect_sdl.rdf import RDFModel, year_month_pattern, year_pattern
@@ -31,9 +30,10 @@ class TimeInstance(RDFModel):
     )
     inXSDDateTime: NaiveDatetime = Field(
         default=None,
-        description="(deprecated) Position of an instant, expressed using "
-        "xsd:dateTime",
-        json_schema_extra=dict(rdf_term=TIME.inXSDDateTime, rdf_type="xsd:dateTime", deprecated=True),
+        description="(deprecated) Position of an instant, expressed using xsd:dateTime",
+        json_schema_extra=dict(
+            rdf_term=TIME.inXSDDateTime, rdf_type="xsd:dateTime", deprecated=True
+        ),
     )
     inXSDDateTimeStamp: AwareDatetime = Field(
         default=None,
@@ -67,8 +67,7 @@ class TimeInstance(RDFModel):
     )
     inDateTime: GeneralDateTimeDescription = Field(
         default=None,
-        description="Position of an instant, expressed using a structured "
-        "description",
+        description="Position of an instant, expressed using a structured description",
         json_schema_extra=dict(
             rdf_term=TIME.inDateTime, rdf_type=TIME.GeneralDateTimeDescription
         ),
@@ -76,7 +75,7 @@ class TimeInstance(RDFModel):
 
     @model_validator(mode="before")
     @classmethod
-    def warn_deprecated(cls, data: Dict) -> Dict[str, Any]:
+    def warn_deprecated(cls, data: dict) -> dict[str, Any]:
         if data.get("inXSDDateTime"):
             logger.warning(
                 "'inXSDDateTime' is deprecated, consider using `inXSDDateTimeStamp` instead"
@@ -85,7 +84,7 @@ class TimeInstance(RDFModel):
 
     @model_validator(mode="before")
     @classmethod
-    def validate(cls, data: Dict) -> Dict[str, Any]:
+    def validate(cls, data: dict) -> dict[str, Any]:
         if len(data) > 1:
             raise ValueError(
                 "'inXSDDate', 'inXSDDateTime' (deprecated), 'inXSDDateTimeStamp', 'inXSDgYear', "

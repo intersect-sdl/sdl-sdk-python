@@ -13,5 +13,5 @@ __all__ = [
     "End",
     "EntityInfluence",
     "InstantaneousEvent",
-    "Start"
+    "Start",
 ]

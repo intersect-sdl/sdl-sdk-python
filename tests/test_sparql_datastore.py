@@ -1,8 +1,7 @@
-import sys
-import types
 import importlib
-from types import ModuleType
+import sys
 from pathlib import Path
+from types import ModuleType
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -11,20 +10,26 @@ def _install_fake_rdflib(monkeypatch):
     class FakeGraph:
         def __init__(self, store=None):
             self.store = store
+
         def query(self, q):
             return q
+
         def update(self, q):
             pass
+
         def add(self, triple):
             pass
 
     sparqlstore = ModuleType("sparqlstore")
+
     class FakeSPARQLStore:
         def __init__(self, *args, **kwargs):
             pass
+
     class FakeSPARQLUpdateStore:
         def __init__(self, *args, **kwargs):
             pass
+
     sparqlstore.SPARQLStore = FakeSPARQLStore
     sparqlstore.SPARQLUpdateStore = FakeSPARQLUpdateStore
 

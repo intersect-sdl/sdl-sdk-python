@@ -7,6 +7,7 @@ class Greg(DefinedNamespace):
     OWL-Time Gregorian Calendar
     Generated from: https://www.w3.org/ns/time/gregorian#
     """
+
     January: URIRef
     February: URIRef
     March: URIRef

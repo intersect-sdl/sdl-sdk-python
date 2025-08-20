@@ -1,7 +1,9 @@
-from typing import Optional, List, Any
-from rdflib.plugins.stores.sparqlstore import SPARQLStore, SPARQLUpdateStore
+from typing import Any
+
 from rdflib import Graph
-from .capabilities.capabilities import Queryable, Updatable, GraphStore
+from rdflib.plugins.stores.sparqlstore import SPARQLStore, SPARQLUpdateStore
+
+from .capabilities.capabilities import GraphStore, Queryable, Updatable
 
 
 class SPARQLDataStore(Queryable, Updatable, GraphStore):
@@ -30,16 +32,14 @@ class SPARQLDataStore(Queryable, Updatable, GraphStore):
         the query endpoint will be used for updates as well.
     """
 
-    def __init__(
-        self, query_endpoint: str, update_endpoint: Optional[str] = None
-    ) -> None:
+    def __init__(self, query_endpoint: str, update_endpoint: str | None = None) -> None:
         """Initialize the datastore with SPARQL endpoints."""
         self.query_store: SPARQLStore = SPARQLStore(endpoint=query_endpoint)
         self.update_store: SPARQLUpdateStore = SPARQLUpdateStore(
             query_endpoint=query_endpoint,
             update_endpoint=update_endpoint or query_endpoint,
         )
-        self._batch_updates: List[str] = []
+        self._batch_updates: list[str] = []
 
     def __enter__(self) -> "SPARQLDataStore":
         """
@@ -55,9 +55,9 @@ class SPARQLDataStore(Queryable, Updatable, GraphStore):
 
     def __exit__(
         self,
-        exc_type: Optional[type],
-        exc_value: Optional[BaseException],
-        traceback: Optional[Any],
+        exc_type: type | None,
+        exc_value: BaseException | None,
+        traceback: Any | None,
     ) -> bool:
         """
         Exit the runtime context, applying any batched updates if no errors occurred.

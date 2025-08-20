@@ -12,15 +12,13 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from pathlib import Path
-from typing import Union
 
 from pydantic import ConfigDict, Field, field_validator
 from rdflib import DCAT, DCTERMS
 
-from intersect_sdl.rdf import LiteralField, RDFModel
-from intersect_sdl.namespaces import LOCN
 from intersect_sdl.models.validator import forceLiteralField
+from intersect_sdl.namespaces import LOCN
+from intersect_sdl.rdf import LiteralField, RDFModel
 
 from .geometry import Geometry
 
@@ -38,12 +36,16 @@ class Location(RDFModel):
         },
     )
 
-    geometry: Union[LiteralField, Geometry] = Field(
+    geometry: LiteralField | Geometry = Field(
         default=None,
         description="Associates a spatial thing [SDW-BP] with a corresponding geometry.",
-        json_schema_extra=dict(rdf_term=LOCN.geometry, rdf_type="geosparql:wktLiteral", bind_namespace=("locn", str(LOCN))),
+        json_schema_extra=dict(
+            rdf_term=LOCN.geometry,
+            rdf_type="geosparql:wktLiteral",
+            bind_namespace=("locn", str(LOCN)),
+        ),
     )
-    bounding_box: Union[LiteralField, str] = Field(
+    bounding_box: LiteralField | str = Field(
         default=None,
         description="The geographic bounding box of a spatial thing [SDW-BP].",
         json_schema_extra=dict(rdf_term=DCAT.bbox, rdf_type="rdfs_literal"),
@@ -56,5 +58,5 @@ class Location(RDFModel):
 
     @field_validator("geometry", "centroid", mode="before")
     @classmethod
-    def convert_to_literal(cls, value: Union[str, LiteralField]) -> LiteralField:
+    def convert_to_literal(cls, value: str | LiteralField) -> LiteralField:
         return forceLiteralField(value)

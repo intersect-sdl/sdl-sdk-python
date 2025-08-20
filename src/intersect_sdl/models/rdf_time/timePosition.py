@@ -1,4 +1,4 @@
-from typing import Any, Dict
+from typing import Any
 
 from pydantic import AnyHttpUrl, ConfigDict, Field, model_validator
 from rdflib import TIME
@@ -40,7 +40,7 @@ class TimePosition(RDFModel):
 
     @model_validator(mode="before")
     @classmethod
-    def validate(cls, data: Dict) -> Dict[str, Any]:
+    def validate(cls, data: dict) -> dict[str, Any]:
         if data.get("nominalPosition") and data.get("numericPosition"):
             raise ValueError(
                 "Expected only one, either `nominalPosition` or `numericPosition`, both were provided"

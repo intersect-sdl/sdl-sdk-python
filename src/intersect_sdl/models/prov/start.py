@@ -12,11 +12,12 @@ class Start(InstantaneousEvent, EntityInfluence):
     activity's start. A start may refer to a trigger entity that set off the activity, or to an activity, known as
     starter, that generated the trigger.
     """
+
     model_config = ConfigDict(
         json_schema_extra={
             "$ontology": "https://www.w3.org/TR/prov-o/",
             "$namespace": str(PROV),
             "$IRI": PROV.Start,
-            "$prefix": "prov"
+            "$prefix": "prov",
         }
     )

@@ -30,14 +30,18 @@ class GEOSPARQL(DefinedNamespace):
     ehMeet: URIRef  # States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****
     ehOverlap: URIRef  # States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**
     hasGeometry: URIRef  # A spatial representation for a given Feature.
-    hasBoundingBox: URIRef  # The minimum or smallest bounding or enclosing box of a given Feature.
+    hasBoundingBox: (
+        URIRef  # The minimum or smallest bounding or enclosing box of a given Feature.
+    )
     hasCentroid: URIRef  # The arithmetic mean position of all the Geometry points of a given Feature.
     hasLength: URIRef  # The length of a Spatial Object.
     hasPerimeterLength: URIRef  # The length of the perimeter of a Spatial Object.
     hasArea: URIRef  # The area of a Spatial Object.
     hasVolume: URIRef  # The volume of a three-dimensional Spatial Object.
     hasSpatialResolution: URIRef  # The spatial resolution of a Geometry.
-    hasSpatialAccuracy: URIRef  # The positional accuracy of the coordinates of a Geometry.
+    hasSpatialAccuracy: (
+        URIRef  # The positional accuracy of the coordinates of a Geometry.
+    )
     rcc8dc: URIRef  # States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FFTFFTTTT
     rcc8ec: URIRef  # States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FFTFTTTTT
     rcc8eq: URIRef  # States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT
@@ -64,14 +68,20 @@ class GEOSPARQL(DefinedNamespace):
     asDGGS: URIRef  # The Discrete Global Grid System (DGGS) serialization of a Geometry
     coordinateDimension: URIRef  # The number of measurements or axes needed to describe the position of this Geometry in a coordinate system.
     dimension: URIRef  # The topological dimension of this geometric object, which must be less than or equal to the coordinate dimension. In non-homogeneous collections, this will return the largest topological dimension of the contained objects.
-    hasSerialization: URIRef  # Connects a Geometry object with its text-based serialization.
+    hasSerialization: (
+        URIRef  # Connects a Geometry object with its text-based serialization.
+    )
     isEmpty: URIRef  # (true) if this geometric object is the empty Geometry. If true, then this geometric object represents the empty point set for the coordinate space.
     isSimple: URIRef  # (true) if this geometric object has no anomalous geometric points, such as self intersection or self tangency.
     spatialDimension: URIRef  # The number of measurements or axes needed to describe the spatial position of this Geometry in a coordinate system.
     hasMetricSpatialResolution: URIRef  # Spatial resolution specifies the level of detail of a Geometry. It the smallest dinstinguishable distance between spatially adjacent coordinates.
-    hasMetricSpatialAccuracy: URIRef  # The positional accuracy of the coordinates of a Geometry in meters.
+    hasMetricSpatialAccuracy: (
+        URIRef  # The positional accuracy of the coordinates of a Geometry in meters.
+    )
     hasMetricLength: URIRef  # The length of a Spatial Object in meters.
-    hasMetricPerimeterLength: URIRef  # The length of the perimeter of a Spatial Object in meters.
+    hasMetricPerimeterLength: (
+        URIRef  # The length of the perimeter of a Spatial Object in meters.
+    )
     hasMetricArea: URIRef  # The area of a Spatial Object in square meters.
     hasMetricVolume: URIRef  # The volume of a Spatial Object in cubic meters.
     hasMetricSize: URIRef  # Subproperties of this property are used to indicate the size of a Spatial Object, as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence. Units are always metric (meter, square meter or cubic meter).
@@ -81,5 +91,7 @@ class GEOSPARQL(DefinedNamespace):
     FeatureCollection: URIRef  # A collection of individual Features.
     Geometry: URIRef  # A coherent set of direct positions in space. The positions are held within a Spatial Reference System (SRS).
     GeometryCollection: URIRef  # A collection of individual Geometries.
-    SpatialObject: URIRef  # Anything spatial (being or having a shape, position or an extent).
+    SpatialObject: (
+        URIRef  # Anything spatial (being or having a shape, position or an extent).
+    )
     SpatialObjectCollection: URIRef  # A collection of individual Spatial Objects.

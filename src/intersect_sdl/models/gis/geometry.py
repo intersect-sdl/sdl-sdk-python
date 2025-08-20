@@ -1,9 +1,7 @@
-from typing import Union
-
 from pydantic import AnyHttpUrl, ConfigDict, Field
 
-from intersect_sdl.rdf import LiteralField, RDFModel
 from intersect_sdl.namespaces import GEOSPARQL
+from intersect_sdl.rdf import LiteralField, RDFModel
 
 
 class Geometry(RDFModel):
@@ -79,7 +77,7 @@ class Geometry(RDFModel):
         "self tangency.",
         json_schema_extra=dict(rdf_term=GEOSPARQL.isSimple, rdf_type="xsd:boolean"),
     )
-    hasSerialization: Union[str, LiteralField] = Field(
+    hasSerialization: str | LiteralField = Field(
         default=None,
         description="Connects a Geometry object with its text-based serialization.",
         json_schema_extra=dict(

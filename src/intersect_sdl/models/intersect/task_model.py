@@ -1,7 +1,6 @@
-""" Model class for an INTERSECT Task
-"""
+"""Model class for an INTERSECT Task"""
 
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from jsonschema import Draft202012Validator as SchemaValidator
 from pydantic import BaseModel, ConfigDict, Field, validator
@@ -20,7 +19,7 @@ class Task(BaseModel):
 
     (TODO do we want to use a system UUID here instead?)
     """
-    argument_schema: Optional[Dict[str, Any]] = Field(default=None)
+    argument_schema: dict[str, Any] | None = Field(default=None)
     """
     schema for the arguments
 
@@ -35,7 +34,7 @@ class Task(BaseModel):
     """
     Additional arguments provided to the system via message
     """
-    dependencies: List[str] = Field(default=[])
+    dependencies: list[str] = Field(default=[])
     """
     List of task names this task is dependant on
     """
@@ -46,14 +45,14 @@ class Task(BaseModel):
     """
     # (TODO: this should NOT be modifiable via POST)
     # (TODO: maybe expand this field into an enum of states (i.e. DRAFT, IN_PROGRESS, COMPLETED))
-    objectives: Dict[str, Any] = Field(default={})
+    objectives: dict[str, Any] = Field(default={})
     """
     objectives per task (dynamic map)
     """
     # TODO probably need permissions per-task
 
     @validator("arguments")
-    def _arguments_match_schema(cls, arguments: Optional[Dict], values):
+    def _arguments_match_schema(cls, arguments: dict | None, values):
         schema = values["argument_schema"]
         if schema is None:
             if not arguments:
@@ -68,7 +67,7 @@ class Task(BaseModel):
         )
 
         validator = SchemaValidator(schema)
-        errors: List[str] = []
+        errors: list[str] = []
 
         for _error in validator.iter_errors(resolved_arguments):
             errors.append(f"{_error.json_path} : {_error.message}")

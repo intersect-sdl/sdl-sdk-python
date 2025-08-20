@@ -1,9 +1,8 @@
-from typing import Optional
 from .capabilities import (
+    DocumentStore,
     GraphStore,
     ObjectStore,
     TableStore,
-    DocumentStore,
 )
 
 
@@ -56,10 +55,10 @@ class StoreManager:
 
     def __init__(
         self,
-        rdf_store: Optional[GraphStore] = None,
-        object_store: Optional[ObjectStore] = None,
-        table_store: Optional[TableStore] = None,
-        document_store: Optional[DocumentStore] = None,
+        rdf_store: GraphStore | None = None,
+        object_store: ObjectStore | None = None,
+        table_store: TableStore | None = None,
+        document_store: DocumentStore | None = None,
     ):
         """Create a new ``StoreManager`` instance.
 

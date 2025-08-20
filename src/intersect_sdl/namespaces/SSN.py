@@ -3,8 +3,6 @@
 from rdflib.namespace import DefinedNamespace, Namespace
 from rdflib.term import URIRef
 
-from .SOSA import SOSA
-
 
 class SSN(DefinedNamespace):
     """

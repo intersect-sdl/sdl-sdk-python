@@ -1,15 +1,13 @@
 from enum import Enum
-from pathlib import Path
-from typing import Dict, List, Union
 
 from pydantic import AnyHttpUrl, ConfigDict, Field
 from rdflib.namespace import DCAT, DCTERMS, PROV
 
-from intersect_sdl.rdf import LiteralField
 from intersect_sdl.models.gis import Location
-from intersect_sdl.namespaces import FREQ, DCATv3
 from intersect_sdl.models.prov import Activity
 from intersect_sdl.models.rdf_time import PeriodOfTime
+from intersect_sdl.namespaces import FREQ, DCATv3
+from intersect_sdl.rdf import LiteralField
 
 from .dcat_resource import DCATResource
 
@@ -44,12 +42,12 @@ class DCATDataset(DCATResource):
         }
     )
 
-    distribution: List[AnyHttpUrl] = Field(
+    distribution: list[AnyHttpUrl] = Field(
         default=None,
         description="An available distribution of the dataset.",
         json_schema_extra={"rdf_term": DCAT.distribution, "rdf_type": "uri"},
     )
-    temporal_coverage: List[PeriodOfTime] = Field(
+    temporal_coverage: list[PeriodOfTime] = Field(
         default=None,
         description="The temporal period that the dataset covers.",
         json_schema_extra={
@@ -57,23 +55,23 @@ class DCATDataset(DCATResource):
             "rdf_type": DCTERMS.PeriodOfTime,
         },
     )
-    frequency: Union[AnyHttpUrl, Frequency] = Field(
+    frequency: AnyHttpUrl | Frequency = Field(
         default=None,
         description="The frequency at which a dataset is published.",
         json_schema_extra={"rdf_term": DCTERMS.accrualPeriodicity, "rdf_type": "uri"},
     )
-    in_series: List[AnyHttpUrl] = Field(
+    in_series: list[AnyHttpUrl] = Field(
         default=None,
         description="A dataset series of which the dataset is part.",
         json_schema_extra={"rdf_term": DCATv3.inSeries, "rdf_type": "uri"},
     )
-    spatial: List[Union[AnyHttpUrl, Location]] = Field(
+    spatial: list[AnyHttpUrl | Location] = Field(
         default=None,
         description="The geographical area covered by the dataset.",
         json_schema_extra={"rdf_term": DCTERMS.spatial, "rdf_type": "uri"},
     )
 
-    spatial_resolution: List[float] = Field(
+    spatial_resolution: list[float] = Field(
         default=None,
         description="Minimum spatial separation resolvable in a dataset, "
         "measured in meters.",
@@ -83,7 +81,7 @@ class DCATDataset(DCATResource):
         },
     )
 
-    temporal_resolution: List[Union[str, LiteralField]] = Field(
+    temporal_resolution: list[str | LiteralField] = Field(
         default=None,
         description="Minimum time period resolvable in the dataset.",
         json_schema_extra={
@@ -92,7 +90,7 @@ class DCATDataset(DCATResource):
         },
     )
 
-    was_generated_by: List[Union[AnyHttpUrl, Activity]] = Field(
+    was_generated_by: list[AnyHttpUrl | Activity] = Field(
         default=None,
         description="""An activity that generated, or provides the
                     business context for, the creation of the dataset.""",

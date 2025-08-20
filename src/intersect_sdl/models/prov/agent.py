@@ -1,5 +1,3 @@
-from typing import List, Union
-
 from pydantic import ConfigDict, Field
 from rdflib.namespace import DCTERMS, FOAF
 
@@ -16,11 +14,11 @@ class Agent(RDFModel):
         }
     )
 
-    name: List[Union[str, LiteralField]] = Field(
+    name: list[str | LiteralField] = Field(
         description="A name of the agent",
         json_schema_extra=dict(rdf_termrdf_term=FOAF.name, rdf_type="rdfs_literal"),
     )
-    identifier: Union[str, LiteralField] = Field(
+    identifier: str | LiteralField = Field(
         description="A unique identifier of the agent.",
         json_schema_extra=dict(
             rdf_termrdf_term=DCTERMS.identifier, rdf_type="rdfs_literal"
